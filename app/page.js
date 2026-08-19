@@ -7,6 +7,7 @@ import {
   formatDateRange,
 } from "@/lib/receipts";
 import AppShell from "@/components/AppShell";
+import Link from "next/link";
 
 /**
  * Home (design/snapledger-web.html, W1). Stat cards are limited to what the
@@ -33,12 +34,12 @@ export default function Home() {
           <span className="topbar-subtitle">{formatDateRange()}</span>
         </div>
         <div className="topbar-actions">
-          <button type="button" className="btn btn-secondary">
+          <Link href="/receipts/add" className="btn btn-secondary">
             Add Receipt
-          </button>
-          <button type="button" className="btn btn-primary">
+          </Link>
+          <Link href="/review" className="btn btn-primary">
             Start Review
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -76,7 +77,9 @@ export default function Home() {
                 {needsReview.length} item{needsReview.length === 1 ? "" : "s"}
               </span>
             </div>
-            <span className="panel-header-link">Review all</span>
+            <Link href="/review" className="panel-header-link">
+              Review all
+            </Link>
           </div>
 
           {needsReview.length === 0 ? (
