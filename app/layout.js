@@ -1,4 +1,6 @@
 import "./globals.css";
+import Sidebar from "@/components/Sidebar";
+import MobileNav from "@/components/MobileNav";
 
 export const metadata = {
   title: "SnapLedger",
@@ -9,30 +11,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <header
-          style={{
-            borderBottom: "1px solid var(--border)",
-            padding: "14px 0",
-            marginBottom: "32px",
-          }}
-        >
-          <div
-            className="container"
-            style={{
-              display: "flex",
-              alignItems: "baseline",
-              justifyContent: "space-between",
-            }}
-          >
-            <div style={{ fontWeight: 600, letterSpacing: "-0.01em" }}>
-              SnapLedger
-            </div>
-            <div className="muted" style={{ fontSize: 13 }}>
-              Priya Raman
-            </div>
-          </div>
-        </header>
-        <main className="container">{children}</main>
+        <div className="app-shell">
+          <Sidebar />
+          <div className="main-column">{children}</div>
+          <MobileNav />
+        </div>
       </body>
     </html>
   );
