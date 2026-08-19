@@ -6,6 +6,7 @@ import {
   formatAmount,
   formatDateRange,
 } from "@/lib/receipts";
+import AppShell from "@/components/AppShell";
 
 /**
  * Home (design/snapledger-web.html, W1). Stat cards are limited to what the
@@ -25,7 +26,7 @@ export default function Home() {
     .join(" · ");
 
   return (
-    <>
+    <AppShell active="home">
       <div className="topbar">
         <div className="topbar-heading">
           <span className="topbar-title">Home</span>
@@ -142,7 +143,7 @@ export default function Home() {
           )}
         </section>
       </div>
-    </>
+    </AppShell>
   );
 }
 

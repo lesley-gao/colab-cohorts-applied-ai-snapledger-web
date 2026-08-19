@@ -1,6 +1,4 @@
 import "./globals.css";
-import Sidebar from "@/components/Sidebar";
-import MobileNav from "@/components/MobileNav";
 
 export const metadata = {
   title: "SnapLedger",
@@ -10,13 +8,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>
-        <div className="app-shell">
-          <Sidebar />
-          <div className="main-column">{children}</div>
-          <MobileNav />
-        </div>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
